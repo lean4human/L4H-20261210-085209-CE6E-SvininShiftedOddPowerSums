@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-085209-CE6E-SvininShiftedOddPowerSums",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $B_{j,jn}=\\{(\\lambda_1,\\ldots,\\lambda_j)\\in\\mathbb{Z}^j\\mid 1\\le\\lambda_1\\le\\cdots\\le\\lambda_j\\le jn\\}$. Does the following identity hold for every choice of $n,j\\ge 1$ and $k\\ge 0$?\n\n$$\n\\begin{aligned}\n&\\sum_{\\lambda\\in B_{j,jn}}\\sum_{i=1}^{j}\n    \\bigl(\\lambda_i-(i-1)n\\bigr)^{2k+1}\\\\\n&\\qquad =\n  \\sum_{q=0}^{j-1}\\binom{j(n+1)}{q}\n    \\sum_{(a_1,\\ldots,a_{j-q})\\in\\{1,\\ldots,n\\}^{j-q}}\n       (a_1+\\cdots+a_{j-q})^{2k+1}.\n\\end{aligned}\n$$\n\nThe shifted bases on the left are integers and may be negative. The inner sum on the right ranges over all ordered $(j-q)$-tuples with entries in $\\{1,\\ldots,n\\}$. Grouping these tuples by their total recovers Svinin’s coefficients from $(z+\\cdots+z^n)^{j-q}$.",
+          "title": "Svinin’s shifted odd-power sums conjecture (Conjecture 3.1)",
+          "value": "The identity connects the signed powers of shifted entries in weakly increasing tuples with the powers of ordered-tuple totals. At $j=1$ both sums reduce to the classical sum of $(2k+1)$st powers."
+        },
+        "zh": {
+          "statement": "设 $B_{j,jn}=\\{(\\lambda_1,\\ldots,\\lambda_j)\\in\\mathbb{Z}^j\\mid 1\\le\\lambda_1\\le\\cdots\\le\\lambda_j\\le jn\\}$。对任意 $n,j\\ge 1$ 和 $k\\ge 0$，下列恒等式是否成立？\n\n$$\n\\begin{aligned}\n&\\sum_{\\lambda\\in B_{j,jn}}\\sum_{i=1}^{j}\n    \\bigl(\\lambda_i-(i-1)n\\bigr)^{2k+1}\\\\\n&\\qquad =\n  \\sum_{q=0}^{j-1}\\binom{j(n+1)}{q}\n    \\sum_{(a_1,\\ldots,a_{j-q})\\in\\{1,\\ldots,n\\}^{j-q}}\n       (a_1+\\cdots+a_{j-q})^{2k+1}.\n\\end{aligned}\n$$\n\n左边移位后的底数为整数，可以为负。右边的内层和遍历所有分量取自 $\\{1,\\ldots,n\\}$ 的有序 $(j-q)$ 元组。按分量之和对这些元组分组，就得到斯维宁从 $(z+\\cdots+z^n)^{j-q}$ 定义的系数。",
+          "title": "斯维宁的移位奇次幂和猜想（猜想 3.1）",
+          "value": "恒等式把弱递增元组中移位分量的整数幂和，与有序元组分量总和的幂联系起来。$j=1$ 时两边都化为经典的 $2k+1$ 次幂和。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andrei K. Svinin"
+        ],
+        "locator": "arXiv:1610.05387v2, §3, Conjecture 3.1, Eq. (3.2), printed and PDF p. 4. The shifted sum and Eq. (3.1) are on p. 3. Eq. (2.1) on p. 2 defines the coefficients used in the sum on p. 3.",
+        "path": "README.md",
+        "prior_credit": "Svinin gives the case j = 1 and proves j = 2 on p. 4 of arXiv:1610.05387v2. The TrureTuring dossier proves the full identity by comparing the signed multiplicities of shifted values with ordered-tuple counts and records a Lean scratch check.",
+        "revision": "60438d892ceaaef2bb37a4ef3006415d70249707",
+        "sha256": "88f28c8dc4d07d05ccbc069eeee6627d72f798cf9d2a2e32c06df626622ff5fc"
+      },
+      "state": "preparing",
+      "target_digest": "54e993d7d3ffa292d9a7d50dbf6e7624db88d169e21706c4a17eeaeade97c3f1"
+    }
+  }
 }
