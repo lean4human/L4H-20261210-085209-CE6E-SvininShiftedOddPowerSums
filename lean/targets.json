@@ -24,6 +24,30 @@
           "value": "恒等式把弱递增元组中移位分量的整数幂和，与有序元组分量总和的幂联系起来。$j=1$ 时两边都化为经典的 $2k+1$ 次幂和。"
         }
       },
+      "review": {
+        "boundary_cases": "The first admissible parameters n = 1, j = 1 and k = 0 are included. The upper coordinate bound jn and the final weight index q = j − 1 are attained in the corresponding finite index sets.",
+        "correspondence": {
+          "conclusion": "The Lean proposition asserts the same equality of integer sums for every admissible n, j and k.",
+          "correspondence": "The value of each Fin coordinate plus one gives its manuscript entry. On the right, a tuple of length m and total m + a contributes to the coefficient C_{m,a}(n).",
+          "definitions": "Section 3 defines the inclusive weak-tuple set and signed shifted bases. Section 2 defines C by Eq. (2.1) and weights each coefficient by the odd power of the represented total.",
+          "hypotheses": "The paper’s positive integer range for n is inherited from the sums. Conjecture 3.1 explicitly ranges over integer k ≥ 0 and j ≥ 1.",
+          "reviewer": "site-review-Stw04Krh_-w7ob4Ku-Pa4iTDIw4LGqIE3uiauNkZNPE",
+          "scope": "This target covers all of Conjecture 3.1. Source occurrences of j = 1 and j = 2 are included cases, and the conjectures about polynomial representations have their own statements.",
+          "source_statement": "Svinin’s arXiv:1610.05387v2, §3, p. 4, Conjecture 3.1, Eq. (3.2) asks for equality of the shifted and weighted sums defined on p. 3."
+        },
+        "dependencies": "The target uses Mathlib finite sums, finite coordinate types, monotonicity, binomial coefficients and ordinary integer powers. The semantic correspondence uses the coefficient interpretation of Eq. (2.1).",
+        "domains": "The parameters are natural numbers with n and j positive. Tuple coordinates are indexed by finite types, exponents are natural numbers and both sides take values in ℤ.",
+        "evidence": {
+          "audit_sha256": "6a3129bd4511089cdfd92438cdc1323ffa45aa86df1a422f715910a32f8d4c99",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f3f147731bb5104cee7d0b454fa5a87631f5efdec6b64841dd2e42ce1b039a1c"
+        },
+        "nonvacuity": "The positivity assumptions admit n = j = 1. The left index set always includes the constant all-ones tuple, and the right has q = 0 with weight 1 and at least one tuple.",
+        "preparer": "site-publication-60438d892ceaaef2bb37a4ef3006415d70249707",
+        "reviewer": "site-review-Stw04Krh_-w7ob4Ku-Pa4iTDIw4LGqIE3uiauNkZNPE",
+        "source_sha256": "88f28c8dc4d07d05ccbc069eeee6627d72f798cf9d2a2e32c06df626622ff5fc",
+        "target_digest": "54e993d7d3ffa292d9a7d50dbf6e7624db88d169e21706c4a17eeaeade97c3f1"
+      },
       "source": {
         "authors": [
           "Andrei K. Svinin"
@@ -34,7 +58,7 @@
         "revision": "60438d892ceaaef2bb37a4ef3006415d70249707",
         "sha256": "88f28c8dc4d07d05ccbc069eeee6627d72f798cf9d2a2e32c06df626622ff5fc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "54e993d7d3ffa292d9a7d50dbf6e7624db88d169e21706c4a17eeaeade97c3f1"
     }
   }

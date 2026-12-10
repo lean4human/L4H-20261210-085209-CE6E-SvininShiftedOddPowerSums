@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$n$ and $j$ are positive integers, and $k$ is a nonnegative integer.",
+      "id": "parameters",
+      "lean_fragment": "exact ∀ n j k : ℕ, 0 < n → 0 < j →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$B_{j,jn}=\\{(\\lambda_1,\\ldots,\\lambda_j)\\in\\mathbb{Z}^j\\mid 1\\le\\lambda_1\\le\\cdots\\le\\lambda_j\\le jn\\}$",
+      "id": "weak-tuple-domain",
+      "lean_fragment": "(∑ entries ∈ (univ : Finset (Fin j → Fin (j * n))).filter Monotone,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "&\\sum_{\\lambda\\in B_{j,jn}}\\sum_{i=1}^{j}\n    \\bigl(\\lambda_i-(i-1)n\\bigr)^{2k+1}\\\\",
+      "id": "shifted-integer-powers",
+      "lean_fragment": "∑ i : Fin j, (((entries i).val : ℤ) + 1 - (i.val : ℤ) * (n : ℤ)) ^ (2 * k + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{q=0}^{j-1}\\binom{j(n+1)}{q}",
+      "id": "binomial-weights",
+      "lean_fragment": "∑ q ∈ range j, (Nat.choose (j * (n + 1)) q : ℤ) *",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "    \\sum_{(a_1,\\ldots,a_{j-q})\\in\\{1,\\ldots,n\\}^{j-q}}\n       (a_1+\\cdots+a_{j-q})^{2k+1}.",
+      "id": "ordered-tuple-powers",
+      "lean_fragment": "      (∑ entries : Fin (j - q) → Fin n,\n        (∑ i : Fin (j - q), ((entries i).val : ℤ) + 1) ^ (2 * k + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\n&\\sum_{\\lambda\\in B_{j,jn}}\\sum_{i=1}^{j}\n    \\bigl(\\lambda_i-(i-1)n\\bigr)^{2k+1}\\\\\n&\\qquad =\n  \\sum_{q=0}^{j-1}\\binom{j(n+1)}{q}\n    \\sum_{(a_1,\\ldots,a_{j-q})\\in\\{1,\\ldots,n\\}^{j-q}}\n       (a_1+\\cdots+a_{j-q})^{2k+1}.\n\\end{aligned}\n$$",
+      "id": "conjectured-equality",
+      "lean_fragment": "    (∑ entries ∈ (univ : Finset (Fin j → Fin (j * n))).filter Monotone,\n      ∑ i : Fin j, (((entries i).val : ℤ) + 1 - (i.val : ℤ) * (n : ℤ)) ^ (2 * k + 1))\n    =\n    ∑ q ∈ range j, (Nat.choose (j * (n + 1)) q : ℤ) *\n      (∑ entries : Fin (j - q) → Fin n,\n        (∑ i : Fin (j - q), ((entries i).val : ℤ) + 1) ^ (2 * k + 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-60438d892ceaaef2bb37a4ef3006415d70249707",
+  "reading": {
+    "en": {
+      "contribution": "The proposition formalizes the full equality from Eq. (3.2). It keeps the inclusive weak-tuple bounds and integer powers and expands the coefficient-defined auxiliary sums into finite sums over ordered tuples.",
+      "credit": "Andrei K. Svinin poses Conjecture 3.1 in the fixed preprint, gives the case j = 1 and proves j = 2. A separate fixed TrureTuring dossier records a written argument for all admissible parameters and reports a scratch Lean check.",
+      "motivation": "The conjecture links powers of signed shifts of weakly increasing tuples with powers of totals over ordered tuples. Length one recovers the classical odd-power sum.",
+      "statement": "Let $B_{j,jn}=\\{(\\lambda_1,\\ldots,\\lambda_j)\\in\\mathbb{Z}^j\\mid 1\\le\\lambda_1\\le\\cdots\\le\\lambda_j\\le jn\\}$. Does the following identity hold for every choice of $n,j\\ge 1$ and $k\\ge 0$?\n\n$$\n\\begin{aligned}\n&\\sum_{\\lambda\\in B_{j,jn}}\\sum_{i=1}^{j}\n    \\bigl(\\lambda_i-(i-1)n\\bigr)^{2k+1}\\\\\n&\\qquad =\n  \\sum_{q=0}^{j-1}\\binom{j(n+1)}{q}\n    \\sum_{(a_1,\\ldots,a_{j-q})\\in\\{1,\\ldots,n\\}^{j-q}}\n       (a_1+\\cdots+a_{j-q})^{2k+1}.\n\\end{aligned}\n$$\n\nThe shifted bases on the left are integers and may be negative. The inner sum on the right ranges over all ordered $(j-q)$-tuples with entries in $\\{1,\\ldots,n\\}$. Grouping these tuples by their total recovers Svinin’s coefficients from $(z+\\cdots+z^n)^{j-q}$.",
+      "title": "Svinin’s shifted odd-power sums conjecture (Conjecture 3.1)"
+    },
+    "zh": {
+      "contribution": "形式化覆盖式（3.2）的全部参数。左侧保留弱递增条件、闭区间端点和整数幂，右侧将用系数定义的辅助和改写成有序元组有限和。",
+      "credit": "安德烈·K. 斯维宁在固定预印本中提出猜想 3.1，给出长度为一的情形并证明长度为二的情形。TrureTuring 的固定档案另记载全参数书面论证和一次临时 Lean 核对。",
+      "motivation": "猜想把弱递增元组的带符号移位幂和与有序元组的分量总和的幂和联系起来。长度为一时，两边都化为经典奇次幂和。",
+      "statement": "设 $B_{j,jn}=\\{(\\lambda_1,\\ldots,\\lambda_j)\\in\\mathbb{Z}^j\\mid 1\\le\\lambda_1\\le\\cdots\\le\\lambda_j\\le jn\\}$。对任意 $n,j\\ge 1$ 和 $k\\ge 0$，下列恒等式是否成立？\n\n$$\n\\begin{aligned}\n&\\sum_{\\lambda\\in B_{j,jn}}\\sum_{i=1}^{j}\n    \\bigl(\\lambda_i-(i-1)n\\bigr)^{2k+1}\\\\\n&\\qquad =\n  \\sum_{q=0}^{j-1}\\binom{j(n+1)}{q}\n    \\sum_{(a_1,\\ldots,a_{j-q})\\in\\{1,\\ldots,n\\}^{j-q}}\n       (a_1+\\cdots+a_{j-q})^{2k+1}.\n\\end{aligned}\n$$\n\n左边移位后的底数为整数，可以为负。右边的内层和遍历所有分量取自 $\\{1,\\ldots,n\\}$ 的有序 $(j-q)$ 元组。按分量之和对这些元组分组，就得到斯维宁从 $(z+\\cdots+z^n)^{j-q}$ 定义的系数。",
+      "title": "斯维宁的移位奇次幂和猜想（猜想 3.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-085209-CE6E-SvininShiftedOddPowerSums",
+  "review_scope": {
+    "boundary_cases": "The first admissible parameters n = 1, j = 1 and k = 0 are included. The upper coordinate bound jn and the final weight index q = j − 1 are attained in the corresponding finite index sets.",
+    "correspondence": {
+      "conclusion": "The Lean proposition asserts the same equality of integer sums for every admissible n, j and k.",
+      "correspondence": "The value of each Fin coordinate plus one gives its manuscript entry. On the right, a tuple of length m and total m + a contributes to the coefficient C_{m,a}(n).",
+      "definitions": "Section 3 defines the inclusive weak-tuple set and signed shifted bases. Section 2 defines C by Eq. (2.1) and weights each coefficient by the odd power of the represented total.",
+      "hypotheses": "The paper’s positive integer range for n is inherited from the sums. Conjecture 3.1 explicitly ranges over integer k ≥ 0 and j ≥ 1.",
+      "reviewer": "site-review-Stw04Krh_-w7ob4Ku-Pa4iTDIw4LGqIE3uiauNkZNPE",
+      "scope": "This target covers all of Conjecture 3.1. Source occurrences of j = 1 and j = 2 are included cases, and the conjectures about polynomial representations have their own statements.",
+      "source_statement": "Svinin’s arXiv:1610.05387v2, §3, p. 4, Conjecture 3.1, Eq. (3.2) asks for equality of the shifted and weighted sums defined on p. 3."
+    },
+    "dependencies": "The target uses Mathlib finite sums, finite coordinate types, monotonicity, binomial coefficients and ordinary integer powers. The semantic correspondence uses the coefficient interpretation of Eq. (2.1).",
+    "domains": "The parameters are natural numbers with n and j positive. Tuple coordinates are indexed by finite types, exponents are natural numbers and both sides take values in ℤ.",
+    "nonvacuity": "The positivity assumptions admit n = j = 1. The left index set always includes the constant all-ones tuple, and the right has q = 0 with weight 1 and at least one tuple.",
+    "preparer": "site-publication-60438d892ceaaef2bb37a4ef3006415d70249707",
+    "reviewer": "site-review-Stw04Krh_-w7ob4Ku-Pa4iTDIw4LGqIE3uiauNkZNPE",
+    "source_sha256": "88f28c8dc4d07d05ccbc069eeee6627d72f798cf9d2a2e32c06df626622ff5fc",
+    "target_digest": "54e993d7d3ffa292d9a7d50dbf6e7624db88d169e21706c4a17eeaeade97c3f1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrei K. Svinin"
+    ],
+    "locator": "arXiv:1610.05387v2, §3, Conjecture 3.1, Eq. (3.2), printed and PDF p. 4. The shifted sum and Eq. (3.1) are on p. 3. Eq. (2.1) on p. 2 defines the coefficients used in the sum on p. 3.",
+    "path": "README.md",
+    "prior_credit": "Svinin gives the case j = 1 and proves j = 2 on p. 4 of arXiv:1610.05387v2. The TrureTuring dossier proves the full identity by comparing the signed multiplicities of shifted values with ordered-tuple counts and records a Lean scratch check.",
+    "revision": "60438d892ceaaef2bb37a4ef3006415d70249707",
+    "sha256": "88f28c8dc4d07d05ccbc069eeee6627d72f798cf9d2a2e32c06df626622ff5fc"
+  },
+  "source_digest": "88f28c8dc4d07d05ccbc069eeee6627d72f798cf9d2a2e32c06df626622ff5fc",
+  "sources": {
+    "README.md": {
+      "sha256": "88f28c8dc4d07d05ccbc069eeee6627d72f798cf9d2a2e32c06df626622ff5fc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ n j k : ℕ, 0 < n → 0 < j →\n    (∑ entries ∈ (univ : Finset (Fin j → Fin (j * n))).filter Monotone,\n      ∑ i : Fin j, (((entries i).val : ℤ) + 1 - (i.val : ℤ) * (n : ℤ)) ^ (2 * k + 1))\n    =\n    ∑ q ∈ range j, (Nat.choose (j * (n + 1)) q : ℤ) *\n      (∑ entries : Fin (j - q) → Fin n,\n        (∑ i : Fin (j - q), ((entries i).val : ℤ) + 1) ^ (2 * k + 1))\n",
+    "state": "preparing",
+    "target_digest": "54e993d7d3ffa292d9a7d50dbf6e7624db88d169e21706c4a17eeaeade97c3f1"
+  },
+  "target_id": "proposition"
+}
