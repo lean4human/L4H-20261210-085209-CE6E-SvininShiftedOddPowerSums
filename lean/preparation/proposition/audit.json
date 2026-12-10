@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The hypotheses include n = 1 and j = 1. The first allowed exponent is 1 when k = 0.",
+      "clause": "parameters",
+      "conclusion": "Every admissible parameter triple is subject to the equality displayed in the manuscript, with no extra relation among the parameters.",
+      "definitions": "The integer parameters in the manuscript are represented by natural numbers with explicit positivity where required. Coercions enter only when values become integer summands.",
+      "dependencies": "This clause uses the natural-number domain and strict positivity. The declaration imports Mathlib and introduces no unproved assumption.",
+      "hypotheses": "The assumptions are exactly 0 < n and 0 < j. Lean’s natural-number domain supplies k ≥ 0 for every admissible k.",
+      "nonvacuity": "The triple n = j = 1 and k = 0 satisfies both positivity hypotheses and gives two finite sums with value 1.",
+      "quantifiers": "The proposition quantifies universally over n, j and k. The hypotheses select positive n and j from the naturals, leaving all nonnegative k.",
+      "scope_and_credit": "These are the domains from Svinin’s §§2–3 and Conjecture 3.1 in arXiv:1610.05387v2. The portal makes positivity of n explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The values 0 and jn − 1 correspond to the manuscript’s endpoints 1 and jn. Constant tuples meet the weak inequalities.",
+      "clause": "weak-tuple-domain",
+      "conclusion": "The outer left index set is precisely the manuscript’s B with subscripts j and jn, using a bijective change of labels.",
+      "definitions": "Add one to each zero-based Fin (j * n) value to obtain the entries in the inclusive interval from 1 through jn. The Monotone filter permits equal coordinates.",
+      "dependencies": "The finite type of functions and Finset.univ enumerate the tuples. Finset.filter and Monotone impose the chain of inequalities.",
+      "hypotheses": "With n and j positive, jn is positive and the finite coordinate range represents the required nonempty interval.",
+      "nonvacuity": "The constant all-ones tuple exists for each admissible n and j, so the left index set is inhabited.",
+      "quantifiers": "For each admissible n and j, the outer left sum runs over every weakly increasing tuple of length j exactly once.",
+      "scope_and_credit": "Svinin defines the weak tuple set in §3, p. 3. The indexing change is part of the Lean formalization of that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first position has shift zero and the last shift is (j − 1)n. At k = 0 the power is the first power.",
+      "clause": "shifted-integer-powers",
+      "conclusion": "The left summand is (λ_i − (i − 1)n) raised to 2k + 1, including the integer signs dictated by the manuscript.",
+      "definitions": "A zero-based position of value h represents i = h + 1. The entry becomes λ_i by adding one, and its integer shift is h times n.",
+      "dependencies": "The casts to ℤ precede the subtraction and multiplication in the shift. Integer exponentiation uses a natural exponent.",
+      "hypotheses": "The positivity assumptions put the tuple in its prescribed index range. No sign restriction is placed on the shifted integer.",
+      "nonvacuity": "With n = j = 2 and the all-ones tuple, the second base equals −1. The summation therefore exercises signed subtraction.",
+      "quantifiers": "For every weak tuple, the inner left sum visits each one-based position i from 1 through j by way of its Fin j index.",
+      "scope_and_credit": "This is the shifted sum introduced in §3, p. 3. Svinin discusses negative bases explicitly in the j = 2 calculation on p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At q = 0 the binomial coefficient is 1. The upper endpoint q = j − 1 is included and leaves tuple length 1.",
+      "clause": "binomial-weights",
+      "conclusion": "The binomial coefficient weights the whole ordered-tuple sum at its associated q, as in the right-hand side of the manuscript.",
+      "definitions": "Finset.range j supplies these q. The binomial coefficient is Nat.choose with top argument j * (n + 1) and bottom argument q.",
+      "dependencies": "Nat.choose supplies the natural binomial coefficient. The cast to integers puts the product in the same ring as the left sum.",
+      "hypotheses": "The positive j assumption makes the q range nonempty. Each q in the range also satisfies q < j(n + 1).",
+      "nonvacuity": "The q = 0 index occurs for every admissible j, and the coefficient there is 1 irrespective of n.",
+      "quantifiers": "For all positive j, the outer right sum ranges over q with 0 ≤ q < j, exactly the j indices in the display.",
+      "scope_and_credit": "The coefficient and q limits are exactly those in Svinin’s Eq. (3.1), §3, p. 3 of the fixed preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At q = j − 1 the tuple has one entry. At n = 1 there is exactly one tuple at each q, with total j − q.",
+      "clause": "ordered-tuple-powers",
+      "conclusion": "The sum of the tuple entries is raised to 2k + 1. Grouping tuples of length m = j − q by total m + a gives multiplicity C_{m,a}(n) from Eq. (2.1).",
+      "definitions": "Each function Fin (j − q) → Fin n encodes an ordered tuple by adding one to its values. Repetitions are permitted and no monotonicity filter applies.",
+      "dependencies": "The finite function type fixes the indexing, and the casts and finite sums yield an integer total before applying the natural exponent.",
+      "hypotheses": "Because q is less than j and n is positive, j − q is an ordinary positive length and every coordinate has at least one choice.",
+      "nonvacuity": "For each q the constant all-ones tuple exists. For length m, the inclusive totals run from m to mn and the all-ones total is m.",
+      "quantifiers": "At every q in the outer range, the inner right sum enumerates every ordered sequence of length j − q over the same n choices.",
+      "scope_and_credit": "The ordered-tuple expansion is the coefficient-counting interpretation of Svinin’s Eq. (2.1) and §2 definition of s, used in Eq. (3.1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j = 1 the shift vanishes and q = 0 is the sole term, recovering the classical odd-power sum on each side. The full equality includes this case.",
+      "clause": "conjectured-equality",
+      "conclusion": "The top-level equality fixes the affirmative identity in Eq. (3.2) as the proposition posed by the manuscript.",
+      "definitions": "The left expression is the shifted sum over weak tuples. The right expression is S_{k,j}(n) after the ordered-tuple expansion of the auxiliary sums.",
+      "dependencies": "The equality uses the signed integer sums declared directly in the target. It records the problem independently of any proof citation.",
+      "hypotheses": "The positivity of n and j and the nonnegativity of k are the assumptions for the equality. The formal target covers arbitrary lengths in that domain.",
+      "nonvacuity": "For n = j = 1 and k = 0 both sides equal 1, and the hypotheses also allow all larger lengths including j = 2 and beyond.",
+      "quantifiers": "For all natural n, j and k satisfying the two positivity hypotheses, the proposition asserts the displayed equality.",
+      "scope_and_credit": "Andrei K. Svinin states the full equality as Conjecture 3.1 on p. 4, gives j = 1 and proves j = 2 there. The fixed TrureTuring dossier separately records a full written argument.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f3f147731bb5104cee7d0b454fa5a87631f5efdec6b64841dd2e42ce1b039a1c",
+  "repository": "lean4human/L4H-20261210-085209-CE6E-SvininShiftedOddPowerSums",
+  "reviewer_operation": "site-review-Stw04Krh_-w7ob4Ku-Pa4iTDIw4LGqIE3uiauNkZNPE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses account for the complete assertion in the frozen manuscript and §§2–3 of arXiv:1610.05387v2. They cover the universal parameter domain, the inclusive weak-tuple set, the signed positional shift and odd exponent, the full binomial index range and weight, the coefficient-equivalent ordered-tuple sum and the equality in Eq. (3.2). Each manuscript excerpt and Lean fragment is an exact substring of the frozen artifact.",
+  "source_digest": "88f28c8dc4d07d05ccbc069eeee6627d72f798cf9d2a2e32c06df626622ff5fc",
+  "target_id": "proposition"
+}
